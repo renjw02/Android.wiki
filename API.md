@@ -158,6 +158,7 @@ def get_user_info_by_id(userId):
   ```
   {
   	"id"
+  	“username"
   	"nickname"
   	"created"
   	"profile"
@@ -305,9 +306,9 @@ def get_followed_list(userId):
 ### 获取关注我的用户列表
 
 ```
-@bp.route('/getfollowerlist', methods=['GET'])
+@bp.route('/getfollowerlist/<int:userId>', methods=['GET'])
 @login_required
-def get_follower_list():
+def get_follower_list(userId):
 ```
 
 + 接受：无
@@ -849,3 +850,257 @@ def cancel_collection():
   ```
 
   
+
+## notice部分
+
+```
+所有接口路径均以"/api/notice"开头
+```
+
+> + id
+> + user_id
+> + content
+> + type        0 系统消息         1 私信
+> + created
+> + has_checked
+
+### 创建通知
+
+```
+@bp.route('/createnotice', methods=['POST'])
+def createnotice():
+```
+
++ 接收：json
+
+  ```
+  {
+  	"user_id"
+  	"content"
+  	"type"
+  }
+  ```
+
++ 返回：json + 状态码
+
+  ```
+  {
+  	"message"
+  	"noticeType"
+  	"noticeId"
+  }
+  ```
+
+
+
+### 删除通知
+
+```
+@bp.route('/removenotice/<int:noticeId>', methods=['POST'])
+@login_required
+def remove_notice(noticeId):
+```
+
++ 接收：整形整数noticeId
+
++ 返回：json + 状态码
+
+  ```
+  {
+  	"message"
+  }
+  ```
+
+  
+
+### 获取私信列表
+
+```
+@bp.route('/getnoticelist/<int:userId>', methods=['GET'])
+@login_required
+def get_notice_list(userId):
+```
+
++ 接收：整形整数userId
+
++ 返回：json + 状态码
+
+  ```
+  {
+  	"message"
+  	"noticeList"
+  	"totalNum"
+  }
+  其中noticeList是字典列表，每一项字典元素包含：
+  {
+  	"noticeId"
+  	"userId"
+  	"noticeType"
+  	"noticeCreator"
+  	"created"
+  	"hasChecked"
+  }
+  ```
+
+
+
+### 获取私信内容
+
+```
+@bp.route('/getnotice/<int:noticeId>', methods=['GET'])
+@login_required
+def get_notice(noticeId):
+```
+
++ 接收：整形整数noticeId
+
++ 返回：json + 状态码
+
+  ```
+  {
+  	"message"
+  	"noticeId"
+  	"content"
+  	"type"
+  	"creator"
+  	"created"
+  }
+  其中noticeList是字典列表，每一项字典元素包含：
+  {
+  	"noticeId"
+  	"userId"
+  	"noticeType"
+  	"noticeCreator"
+  	"created"
+  	"hasChecked"
+  }
+  ```
+
+
+
+### 获取未读私信数量
+
+```
+@bp.route('/getunreadnum/<int:userId>', methods=['GET'])
+@login_required
+def get_unread_num(userId):
+```
+
++ 接收：整形整数userId
+
++ 返回：json + 状态码
+
+  ```
+  {
+  	"message"
+  	"unreadNum"
+  }
+  ```
+
+
+
+## message部分
+
+```
+所有接口路径均以"/api/message"开头
+```
+
+> + id
+> + sender_id
+> + receiver_id
+> + content
+> + created
+
+### 创建私信
+
+```
+@bp.route('/createmessage', methods=['POST'])
+@login_required
+def create_message():
+```
+
++ 接收：json
+
+  ```
+  {
+  	"sender_id"
+  	"receiver_id"
+  	"content"
+  }
+  ```
+
++ 返回：json + 状态码
+
+  ```
+  {
+  	"message"
+  	"messageId"
+  	"content"
+  	"sendTime"
+  }
+  ```
+
+
+
+### 获取历史对话
+
+```
+@bp.route('/gethistory/<int:user1Id>/<int:user2Id>', methods=['GET'])
+@login_required
+def get_history(user1Id, user2Id):
+```
+
++ 接收：整形整数user1Id， user2Id
+
++ 返回：json + 状态码
+
+  ```
+  {
+  	"message"
+  	"history"
+  	"totalNum"
+  }
+  其中history是字典列表，每一项字典元素包含：
+  {
+  	"id"
+  	"sender_id"
+  	"receiver_id"
+  	"content"
+  	"created"
+  }
+  ```
+
+
+
+### 获取私信内容
+
+```
+@bp.route('/getnotice/<int:noticeId>', methods=['GET'])
+@login_required
+def get_notice(noticeId):
+```
+
++ 接收：整形整数noticeId
+
++ 返回：json + 状态码
+
+  ```
+  {
+  	"message"
+  	"noticeId"
+  	"content"
+  	"type"
+  	"creator"
+  	"created"
+  }
+  其中noticeList是字典列表，每一项字典元素包含：
+  {
+  	"noticeId"
+  	"userId"
+  	"noticeType"
+  	"noticeCreator"
+  	"created"
+  	"hasChecked"
+  }
+  ```
+
